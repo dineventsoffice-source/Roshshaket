@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hope Events – ערכות, חבילות וקורס</title>
+<meta name="claude:search" content="חנות של Hope Events עם דף נחיתה לכל ערכה, חבילה ושירות לחתונות ולאירועים, וקורס הפקת אירועים. לכל מוצר מחיר, פירוט וכפתור רכישה בוואטסאפ. דומה לחנות דיגיטלית של מפיקת אירועים.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#fbf6f3;--card:#fff;--ink:#222a44;--mut:#656c80;--gold:#a97a22;--rose:#f5e3e3;--line:#eadfdb;--hero:#222a44;--ok:#2f7d5b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151a2d;--card:#1e2540;--ink:#f3eeea;--mut:#a7adc0;--gold:#dcb560;--rose:#2f2640;--line:#30385a;--hero:#0f1325}}
+:root[data-theme="dark"]{--bg:#151a2d;--card:#1e2540;--ink:#f3eeea;--mut:#a7adc0;--gold:#dcb560;--rose:#2f2640;--line:#30385a;--hero:#0f1325}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:17px/1.7 Heebo,Arial,sans-serif}
+h1,h2,h3{font-family:'Frank Ruhl Libre',serif;line-height:1.2;margin:0 0 .4em}a{color:inherit}
+.w{max-width:900px;margin:0 auto;padding:0 20px}section{padding:36px 0}
+.btn{display:inline-block;border:0;border-radius:12px;padding:14px 24px;font:700 17px Heebo,sans-serif;background:var(--gold);color:#fff;text-decoration:none;cursor:pointer}
+.btn.o{background:none;border:1.5px solid currentColor;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{background:var(--hero);color:#fff;padding:18px 0 46px}.hero nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
+.hero b{font:700 22px 'Frank Ruhl Libre',serif;color:#e6c27a}.hero h1{font-size:clamp(32px,7vw,50px)}.hero p{font-size:19px;opacity:.9;max-width:30em}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;display:block}
+a.c:hover{border-color:var(--gold)}.pr{font:700 26px 'Frank Ruhl Libre',serif;color:var(--gold)}.mut{color:var(--mut)}
+.n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#fff;font-weight:700;margin-bottom:8px}
+ul.ck{list-style:none;padding:0}ul.ck li{padding:4px 0}ul.ck li::before{content:"✓ ";color:var(--ok);font-weight:700}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:8px 0}summary{cursor:pointer;font-weight:700}
+.big{font:700 52px 'Frank Ruhl Libre',serif;color:var(--gold);line-height:1}
+.sticky{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:center;z-index:9}
+footer{padding:20px 0 110px;color:var(--mut);text-align:center;font-size:15px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const PH='972539561962',BASE='';
+const GROUPS=[['couples','לזוגות לפני החתונה'],['services','שירותים לאירוע'],['pro','למפיקים ולעצמאים']];
+/* i=id g=group n=name t=tagline p=price k=f(fixed)|m(from)|q(quote)|c(course) f=for b=bullets q=[question,answer] u=external page */
+const P=[
+{i:'rosh-shaket',g:'couples',n:'ראש שקט',t:'ערכת תכנון לחתונה בלי הלחץ',p:149,k:'f',f:'זוגות שמרגישים שכל החתונה נופלת עליהם',b:['סדר ברור של מה עושים ומתי','רשימות מוכנות שחוסכות חשיבה','פחות החלטות ברגע האחרון','מתאים לכל סגנון חתונה'],q:['האם זה מתאים גם אם כבר התחלנו לתכנן?','כן. אפשר להיכנס בכל שלב ולסדר את מה שנשאר.']},
+{i:'budget',g:'couples',n:'מנהל תקציב',t:'לדעת בדיוק לאן הולך הכסף',p:79,k:'f',f:'זוגות שרוצים לראות כמה הוצאו וכמה נשאר',b:['סעיפים וסכומים במקום אחד','מעקב אחרי מקדמות ויתרות','התראה ויזואלית על חריגה','פשוט לשימוש מהטלפון'],q:['איך מקבלים את זה?','אחרי התשלום שולחים לכם את הקובץ בוואטסאפ.']},
+{i:'seating',g:'couples',n:'ערכת הושבה',t:'לסדר את ההושבה בלי ריבים',p:99,k:'f',f:'זוגות שההושבה מורטת להם עצבים',b:['מבנה ברור לחלוקה לשולחנות','רשימת אורחים וסימון אישורי הגעה','דרך לפתור מקרים מורכבים','סדר שאפשר לעדכן עד הרגע האחרון'],q:['אפשר לעדכן אחרי שמסדרים?','כן, מעדכנים בכל שלב לפי אישורי ההגעה.']},
+{i:'contract-check',g:'couples',n:'בדיקת חוזה',t:'לפני שחותמים עם ספק, בודקים',p:199,k:'f',f:'זוגות שקיבלו חוזה ולא בטוחים מה כתוב בו',b:['מעבר על החוזה והדגשת נקודות לתשומת לב','סעיפי ביטול, מקדמות ותנאי תשלום','שאלות מומלצות לשאול את הספק','תשובה ברורה בשפה פשוטה'],q:['האם זו ייעוץ משפטי?','לא. זו בדיקה מקצועית של מפיקת אירועים, ולא תחליף לעורך דין.']},
+{i:'day-timeline',g:'couples',n:'ציר זמן ליום האירוע',t:'שכולם יידעו מה קורה ומתי',p:249,k:'f',f:'זוגות שרוצים יום חתונה רגוע ומתואם',b:['לוח זמנים מדויק לאורך היום','תיאום בין הספקים והמשפחה','מי אחראי על מה בכל שעה','סדר שמרגיע גם אתכם'],q:['מתי כדאי להזמין?','לפחות שבועיים לפני האירוע, כדי לתאם עם הספקים.']},
+{i:'prep-meeting',g:'couples',n:'פגישת הכנה אישית',t:'שעה שמסדרת לכם את הראש',p:299,k:'f',f:'זוגות שרוצים ללכת צעד אחר צעד עם מישהי מנוסה',b:['פגישה אישית עם הפקה','מיפוי מה סגור ומה פתוח','תוכנית פעולה לשבועות הקרובים','שאלות ותשובות על הספקים והבלאגן'],q:['איפה הפגישה?','בתיאום, בזום או בשיחה. תכתבו לי ונקבע.']},
+{i:'last-week',g:'couples',n:'פגישת שבוע אחרון',t:'מסיימים את החתונה בראש שקט',p:199,k:'f',f:'זוגות שנמצאים בשבוע האחרון ורוצים לוודא שהכול סגור',b:['מעבר על כל הפרטים הפתוחים','בדיקת ספקים, שעות ותשלומים','רשימת משימות אחרונות','תשובות לכל שאלה לפני היום הגדול'],q:['כמה זמן לפני האירוע?','אפשר בשבוע האחרון, ועדיף 7 עד 10 ימים לפני.']},
+{i:'masudarim',g:'couples',n:'מסודרים',t:'החבילה המלאה במחיר משתלם',p:399,k:'f',f:'זוגות שרוצים סדר מלא ולא לקנות חלקים בנפרד',b:['כל הערכות והפגישות הכלולות בחבילה','אותו מחיר במקום 448 ₪ בנפרד','ליווי אחיד לאורך הדרך','חיסכון של 49 ₪'],q:['מה בדיוק כלול?','החבילה מרכזת את מוצרי הסדר. נשלח לכם את הפירוט המלא לפני תשלום.']},
+{i:'couples-system',g:'couples',n:'מערכת סדר לחתונה',t:'תקציב, משימות, הושבה וספקים בטלפון',p:175,k:'f',f:'זוגות שרוצים לעשות סדר לבד',b:['תקציב שרואים כמה נשאר','משימות ולוח זמנים','שרטוט הושבה','רשימת ספקים עם וואטסאפ'],q:['איפה הדף המלא?','בדף ההדגמה, שבו אפשר לראות איך זה עובד.'],u:'https://dineventsoffice-source.github.io/hope-events-couples/'},
+{i:'hafaf',g:'services',n:'עמדת חפיף',t:'עמדת התארגנות מהירה בתוך האירוע',p:2500,k:'m',f:'אירועים שרוצים רגע של פינוק לאורחים',b:['בישום, מחליק שיער, פן, ביגוד ומראות','כחמש דקות לכל אורח','מתאים לכל סוגי האירועים','התאמה לגודל האירוע ולמספר האורחים'],q:['איך נקבע המחיר?','לפי מספר האורחים, משך האירוע והיקף העמדה. שולחים הצעה אישית.']},
+{i:'attractions',g:'services',n:'חבילת אטרקציות',t:'מוסיפים לאירוע רגעים שמדברים עליהם',p:0,k:'q',f:'אירועים שרוצים להפתיע ולשמח את האורחים',b:['בחירת אטרקציות שמתאימות לאירוע','תיאום מול הספקים','התאמה לתקציב ולמקום','תכנון שמשתלב ביום'],q:['אפשר לשלב עם חפיף?','כן, אפשר לבנות חבילה משולבת בהצעה אחת.']},
+{i:'seating-rsvp',g:'services',n:'הושבה ואישורי הגעה',t:'אנחנו מטפלות בטלפונים ובאקסל',p:890,k:'m',f:'אירועים עם הרבה אורחים וראש מלא',b:['איסוף אישורי הגעה מהאורחים','סידור הושבה לפי כללים שתתנו','עדכון עד יום לפני האירוע','רשימות סופיות לאולם'],q:['מה המחיר הסופי?','תלוי במספר האורחים. 890 ₪ הוא מחיר התחלתי.']},
+{i:'production',g:'services',n:'הפקה וניהול אירוע',t:'שמישהי אחרת תחזיק את כל החוטים',p:0,k:'q',f:'מי שרוצה ליהנות מהאירוע ולא לנהל אותו',b:['ליווי מלא מההתחלה ועד יום האירוע','ניהול ספקים ולוחות זמנים','נוכחות והובלה ביום האירוע','מחיר לפי היקף האירוע'],q:['איך מתחילים?','שולחים הודעה, מספרים על האירוע ומקבלים הצעה.']},
+{i:'billing',g:'pro',n:'מערכת גבייה לעסק',t:'לדעת מי שילם, מי חייב ומתי לעקוב',p:129,k:'f',f:'מפיקים ובעלי עסקים שמתבלבלים בגבייה',b:['שם לקוח ותאריך אירוע','סכום כולל, מקדמה ויתרה','תשלום הבא ותאריכו','סטטוס גבייה ותאריך מעקב'],q:['באיזה פורמט?','קובץ אקסל. שולחים בוואטסאפ אחרי התשלום.']},
+{i:'course',g:'pro',n:'קורס הפקת אירועים',t:'לומדים להפיק אירועים כמו שעושים בשטח',p:3250,k:'c',f:'מי שרוצה להתחיל להפיק אירועים או לסדר את העבודה שלו',b:['כל שיעור בנוי ממטרה, תסריט הדרכה ותרגול','משימה אישית ותוצר לתיק ההפקה','תבניות מוכנות, כמו תסריט תוכן','תיק הפקה מסודר בסוף הדרך'],q:['יש תעודה?','פרטי הקורס ומועדיו נשלחים בהודעה אישית לפני ההרשמה.']}
+];
+const CAT={f:'מחיר',m:'מחיר התחלתי',q:'הצעת מחיר',c:'מחיר הקורס'};
+const price=x=>x.k==='q'?'לפי הצעה':(x.k==='m'?'החל מ-':'')+x.p.toLocaleString('he-IL')+' ₪';
+const wa=t=>'https://wa.me/'+PH+'?text='+encodeURIComponent(t);
+const msg=x=>x.k==='q'?`היי, אשמח לקבל הצעת מחיר ל"${x.n}" מ-Hope Events.`:x.k==='c'?`היי, אני מעוניינ/ת להירשם ל"${x.n}" (${price(x)}). אשמח לפרטים.`:`היי, אני מעוניינ/ת ב"${x.n}" (${price(x)}). אשמח לפרטי תשלום והמשך.`;
+const ask='היי, יש לי שאלה על המוצרים של Hope Events';
+const pg=document.getElementById('app');
+function hub(){document.title='Hope Events – ערכות, חבילות וקורס';
+pg.innerHTML=`<header class="hero"><div class="w"><nav><b>Hope Events</b><a class="btn o" style="padding:8px 16px;font-size:15px" href="tel:0539561962">0539561962</a></nav><h1>סדר, שקט והפקה.<br>בדיוק מה שאתם צריכים.</h1><p>ערכות לזוגות, שירותים לאירוע וקורס הפקה. בוחרים, שולחים הודעה בוואטסאפ ומתחילים.</p></div></header>`+
+GROUPS.map(([k,l])=>`<section><div class="w"><h2>${l}</h2><div class="g">${P.filter(x=>x.g===k).map(x=>`<a class="c" href="${x.u?'#'+x.i:'#'+x.i}"><h3>${x.n}</h3><p class="mut">${x.t}</p><div class="pr">${price(x)}</div></a>`).join('')}</div></div></section>`).join('')+
+`<footer class="w">Hope Events · מפיקים משמעות · <a href="tel:0539561962">0539561962</a></footer><div class="sticky"><a class="btn" target="_blank" rel="noopener" href="${wa(ask)}">שאלה בוואטסאפ</a></div>`}
+function prod(x){document.title=x.n+' – Hope Events';const cta=x.k==='q'?'לבקשת הצעת מחיר':x.k==='c'?'להרשמה בוואטסאפ':'לרכישה בוואטסאפ';
+const steps=x.k==='q'?['שולחים הודעה','מספרים על האירוע','מקבלים הצעת מחיר אישית']:x.k==='c'?['שולחים הודעה','מקבלים פרטים ומועדים','נרשמים ומתחילים ללמוד']:['שולחים הודעה','מקבלים פרטי תשלום','מקבלים את המוצר בוואטסאפ'];
+pg.innerHTML=`<header class="hero"><div class="w"><nav><b>Hope Events</b><a href="#" class="btn o" style="padding:8px 16px;font-size:15px">כל המוצרים</a></nav><h1>${x.n}</h1><p>${x.t}</p><a class="btn" href="#buy" onclick="document.getElementById('buy').scrollIntoView({behavior:'smooth'});return false">${cta}</a></div></header>
+<section><div class="w"><h2>בשביל מי?</h2><p>${x.f}.</p><h2 style="margin-top:22px">מה בפנים</h2><ul class="ck">${x.b.map(b=>`<li>${b}</li>`).join('')}</ul></div></section>
+<section style="background:var(--rose)"><div class="w"><h2>איך זה עובד</h2><div class="g">${steps.map((s,i)=>`<div class="c"><div class="n">${i+1}</div><h3>${s}</h3></div>`).join('')}</div></div></section>
+<section id="buy"><div class="w g" style="align-items:center"><div><div class="mut">${CAT[x.k]}</div><div class="big">${price(x)}</div>${x.k==='f'?'<p class="mut">תשלום חד פעמי, בלי מנוי.</p>':''}${x.k==='m'?'<p class="mut">המחיר הסופי נקבע לפי הצורך והיקף האירוע.</p>':''}</div>
+<div><a class="btn" style="width:100%;text-align:center" target="_blank" rel="noopener" href="${wa(msg(x))}">${cta}</a>${x.u?`<p><a href="${x.u}">לדף ההדגמה המלא</a></p>`:''}</div></div></section>
+<section><div class="w"><h2>שאלות נפוצות</h2><details><summary>${x.q[0]}</summary><p class="mut">${x.q[1]}</p></details><details><summary>איך משלמים?</summary><p class="mut">אחרי ההודעה בוואטסאפ נשלח פרטי תשלום, ומיד אחריו תקבלו את ההמשך.</p></details></div></section>
+<footer class="w">Hope Events · מפיקים משמעות · <a href="tel:0539561962">0539561962</a></footer><div class="sticky"><a class="btn" target="_blank" rel="noopener" href="${wa(msg(x))}">${cta}</a></div>`}
+function route(){const id=decodeURIComponent(location.hash.slice(1)),x=P.find(p=>p.i===id);x?prod(x):hub();scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
